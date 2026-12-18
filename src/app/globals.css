@@ -1,0 +1,197 @@
+@import "tailwindcss";
+/* Amplify UI styles go in the base layer so Tailwind utilities always win. */
+@import "@aws-amplify/ui-react/styles.css" layer(base);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- FinBud design tokens ---------- */
+:root {
+  color-scheme: light;
+  --page: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f3f8;
+  --border: rgba(11, 11, 11, 0.08);
+  --border-strong: rgba(11, 11, 11, 0.14);
+  --ink: #14161c;
+  --ink-2: #5d6271;
+  --ink-3: #8a8f9c;
+  --brand: #5b4ce6;
+  --brand-ink: #ffffff;
+  --brand-soft: #ece9ff;
+  --good: #0a8f1f;
+  --good-text: #006c10;
+  --good-soft: #e4f6e6;
+  --warn: #c98a00;
+  --warn-soft: #fff4d6;
+  --bad: #dc3c3d;
+  --bad-soft: #fde8e8;
+  --info: #257de0;
+  --info-soft: #e3effc;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+
+  /* chart series (validated categorical palette, light) */
+  --s1: #257de0;
+  --s2: #f47230;
+  --s3: #00b894;
+  --s4: #f2a600;
+  --s5: #ee7fac;
+  --s6: #008a17;
+  --s7: #6a4ce2;
+  --s8: #ec4647;
+  --asset: #257de0;
+  --liability: #ec4647;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.05);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0c10;
+  --surface: #15171d;
+  --surface-2: #1d2028;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink: #eef0f4;
+  --ink-2: #a3a8b5;
+  --ink-3: #737886;
+  --brand: #8f83f3;
+  --brand-ink: #0b0c10;
+  --brand-soft: #262246;
+  --good: #0aac23;
+  --good-text: #53c556;
+  --good-soft: #122a17;
+  --warn: #fbb315;
+  --warn-soft: #2f2610;
+  --bad: #eb6263;
+  --bad-soft: #3a1819;
+  --info: #338ced;
+  --info-soft: #14253b;
+  --grid: #2a2d35;
+  --axis: #474747;
+
+  --s1: #338ced;
+  --s2: #e76624;
+  --s3: #00a888;
+  --s4: #d28e05;
+  --s5: #e24d8b;
+  --s6: #0aac23;
+  --s7: #9887ef;
+  --s8: #eb6263;
+  --asset: #338ced;
+  --liability: #eb6263;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-good: var(--good);
+  --color-good-text: var(--good-text);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --shadow-card: var(--shadow);
+}
+
+html,
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* subtle ambient glow behind the app */
+.app-glow {
+  background:
+    radial-gradient(60rem 30rem at 10% -10%, color-mix(in oklab, var(--brand) 12%, transparent), transparent 60%),
+    radial-gradient(50rem 30rem at 110% 10%, color-mix(in oklab, var(--s3) 8%, transparent), transparent 60%);
+}
+
+/* fade-in for live numbers and cards */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.35s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
+
+/* Recharts tweaks */
+.recharts-cartesian-grid line {
+  stroke: var(--grid);
+}
+.recharts-text {
+  fill: var(--ink-2);
+  font-size: 12px;
+}
+.recharts-surface:focus,
+.recharts-wrapper:focus,
+.recharts-sector:focus {
+  outline: none;
+}
+
+/* Amplify Authenticator theming */
+[data-amplify-authenticator] {
+  --amplify-components-authenticator-router-box-shadow: var(--shadow);
+  --amplify-components-authenticator-router-border-width: 1px;
+  --amplify-components-authenticator-router-border-color: var(--border);
+  --amplify-components-authenticator-router-background-color: var(--surface);
+  --amplify-components-button-primary-background-color: var(--brand);
+  --amplify-components-button-primary-hover-background-color: color-mix(in oklab, var(--brand) 88%, black);
+  --amplify-components-tabs-item-active-color: var(--brand);
+  --amplify-components-tabs-item-active-border-color: var(--brand);
+  --amplify-components-button-link-color: var(--brand);
+  --amplify-components-fieldcontrol-focus-border-color: var(--brand);
+  --amplify-components-text-color: var(--ink);
+  --amplify-components-field-label-color: var(--ink-2);
+  --amplify-components-fieldcontrol-color: var(--ink);
+  --amplify-components-heading-color: var(--ink);
+  --amplify-components-authenticator-router-border-style: solid;
+  --amplify-radii-small: 10px;
+  --amplify-radii-medium: 12px;
+  --amplify-radii-large: 16px;
+  --amplify-components-authenticator-router-border-radius: 20px;
+}
+[data-amplify-authenticator] [data-amplify-router] {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  opacity: 0.4;
+}
